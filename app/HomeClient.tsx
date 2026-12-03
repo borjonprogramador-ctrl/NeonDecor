@@ -7,6 +7,7 @@ import Link from "next/link";
 import { track } from "@vercel/analytics";
 import type { Product } from "./lib/products";
 import { CONTACT, SOCIAL_LINKS, waLink, waProductMessage } from "./lib/site";
+import { reportContactConversion } from "./lib/ads";
 import { ClientsStrip, HowItWorks, QuoteRequirements, Testimonials } from "./components/Sections";
 
 // -------------------------------------------------------------------------
@@ -25,6 +26,8 @@ function trackEvent(name: string, props?: Record<string, string>) {
   } catch {
     // Analytics nunca debe romper la página.
   }
+  // Un clic a WhatsApp o a llamar cuenta como "contacto" en Google Ads.
+  if (name === "whatsapp_click" || name === "call_click") reportContactConversion();
 }
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {

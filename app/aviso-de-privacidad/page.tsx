@@ -21,7 +21,7 @@ export default function AvisoDePrivacidad() {
         <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-slate-900">
           Aviso de privacidad
         </h1>
-        <p className="mt-2 text-sm text-slate-500">Última actualización: noviembre de 2026</p>
+        <p className="mt-2 text-sm text-slate-500">Última actualización: diciembre de 2026</p>
 
         <div className="mt-8 space-y-6 leading-relaxed">
           <section>
@@ -52,10 +52,26 @@ export default function AvisoDePrivacidad() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-900">Estadísticas del sitio</h2>
+            <h2 className="text-lg font-bold text-slate-900">Estadísticas y publicidad</h2>
             <p className="mt-2">
-              Usamos Vercel Web Analytics para contar visitas y clics de forma anónima. No usa
-              cookies ni nos permite identificarte.
+              Usamos Vercel Web Analytics para contar visitas de forma anónima. No usa cookies ni nos
+              permite identificarte.
+            </p>
+            <p className="mt-2">
+              También anunciamos el negocio en Google. Para saber si un anuncio funcionó, el sitio usa
+              la etiqueta de Google Ads, que guarda cookies en tu navegador y registra si, después de
+              ver un anuncio, nos contactaste por WhatsApp o por teléfono. No recibimos tu nombre ni
+              tu número por este medio. Puedes borrar las cookies desde tu navegador o administrar
+              tus preferencias de anuncios en{" "}
+              <a
+                href="https://myadcenter.google.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-cyan-600 hover:underline"
+              >
+                Mi Centro de Anuncios de Google
+              </a>
+              .
             </p>
           </section>
 

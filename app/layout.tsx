@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import GoogleAds from "./components/GoogleAds";
 import { BUSINESS_NAME, CONTACT, SITE_URL, SOCIAL_LINKS } from "./lib/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
         />
         {children}
         <Analytics />
+        <GoogleAds />
       </body>
     </html>
   );

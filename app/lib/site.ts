@@ -28,6 +28,16 @@ export const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@eduardo.de.los.le", // cuenta oficial del negocio
 };
 
+// Google Ads (medición de conversiones). Se configuran en Vercel →
+// Settings → Environment Variables. Si no existen, no se carga nada.
+//   NEXT_PUBLIC_GOOGLE_ADS_ID      = "AW-123456789"  (ID de conversión)
+//   NEXT_PUBLIC_GOOGLE_ADS_LABEL   = "AbCdEfGh..."   (etiqueta de la conversión "Contacto")
+const rawAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "").trim();
+const rawAdsLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL ?? "").trim();
+// Solo se aceptan valores con el formato de Google; cualquier otra cosa se ignora.
+export const GOOGLE_ADS_ID = /^AW-\d+$/.test(rawAdsId) ? rawAdsId : "";
+export const GOOGLE_ADS_LABEL = /^[\w-]+$/.test(rawAdsLabel) ? rawAdsLabel : "";
+
 // Link de WhatsApp con mensaje precargado.
 export function waLink(message = "Hola, vi su página y quiero cotizar un letrero.") {
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
