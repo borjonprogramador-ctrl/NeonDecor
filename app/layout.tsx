@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAds from "./components/GoogleAds";
-import { BUSINESS_NAME, CONTACT, SITE_URL, SOCIAL_LINKS } from "./lib/site";
+import { BUSINESS_NAME, CONTACT, GOOGLE_MAPS_URL, SITE_URL, SOCIAL_LINKS } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,9 +32,15 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/",
     siteName: BUSINESS_NAME,
-    images: ["/open.jpg"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Neon Decor, anuncios luminosos en Ensenada" }],
     locale: "es_MX",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.jpg"],
   },
 };
 
@@ -63,7 +69,8 @@ const jsonLd = {
       closes: "18:00",
     },
   ],
-  sameAs: Object.values(SOCIAL_LINKS),
+  hasMap: GOOGLE_MAPS_URL,
+  sameAs: [...Object.values(SOCIAL_LINKS), GOOGLE_MAPS_URL],
 };
 
 export default function RootLayout({

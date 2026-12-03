@@ -28,6 +28,9 @@ export const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@eduardo.de.los.le", // cuenta oficial del negocio
 };
 
+// Ficha del negocio en Google Maps (Google Business Profile).
+export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=376594156352397292";
+
 // Google Ads (medición de conversiones). Se configuran en Vercel →
 // Settings → Environment Variables. Si no existen, no se carga nada.
 //   NEXT_PUBLIC_GOOGLE_ADS_ID      = "AW-123456789"  (ID de conversión)

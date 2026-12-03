@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import type { Product } from "./lib/products";
-import { CONTACT, SOCIAL_LINKS, waLink, waProductMessage } from "./lib/site";
+import { CONTACT, GOOGLE_MAPS_URL, SOCIAL_LINKS, waLink, waProductMessage } from "./lib/site";
 import { reportContactConversion } from "./lib/ads";
 import { ClientsStrip, HowItWorks, QuoteRequirements, Testimonials } from "./components/Sections";
 
@@ -232,7 +232,7 @@ function QuoteModal({
           target="_blank"
           rel="noreferrer"
           onClick={() => trackEvent("whatsapp_click", { origen: "formulario", producto: tipo || "sin elegir" })}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-teal-400"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-md transition-colors hover:bg-teal-300"
         >
           <WhatsAppIcon />
           Enviar por WhatsApp
@@ -356,7 +356,7 @@ function ProductGalleryModal({
             target="_blank"
             rel="noreferrer"
             onClick={() => trackEvent("whatsapp_click", { origen: "galeria", producto: product.title })}
-            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-teal-500 px-5 py-2 text-sm font-bold text-white shadow-md transition-colors hover:bg-teal-400"
+            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-teal-400 px-5 py-2 text-sm font-bold text-slate-950 shadow-md transition-colors hover:bg-teal-300"
           >
             <WhatsAppIcon />
             Cotizar este por WhatsApp
@@ -778,7 +778,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
               <button
                 type="button"
                 onClick={() => openQuote("hero")}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-teal-400"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-md transition-colors hover:bg-teal-300"
               >
                 <WhatsAppIcon />
                 Cotizar mi letrero
@@ -793,7 +793,8 @@ export default function HomeClient({ products }: { products: Product[] }) {
                 src={HERO_IMAGE}
                 alt="Letrero luminoso RUTA 400 instalado por Neon Decor"
                 fill
-                preload
+                fetchPriority="high"
+                loading="eager"
                 sizes="(min-width: 1024px) 54vw, 100vw"
                 className="object-cover object-center lg:object-contain xl:object-cover"
               />
@@ -822,12 +823,12 @@ export default function HomeClient({ products }: { products: Product[] }) {
       {/* ============================= */}
       <section id="productos" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-cyan-500">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">
             Nuestros productos
           </p>
           <h2 className="mt-2 text-center text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             Soluciones luminosas para{" "}
-            <span className="text-cyan-500">cada negocio</span>
+            <span className="text-cyan-600">cada negocio</span>
           </h2>
           <p className="mx-auto mt-3 max-w-md text-center text-sm text-slate-500">
             Toca cualquier tarjeta para ver la galería completa de fotos y videos.
@@ -850,7 +851,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
                   key={p.id}
                   type="button"
                   onClick={() => openGallery(p)}
-                  aria-label={`Ver galería: ${p.title} ${p.subtitle}`}
+                  aria-label={`${p.title} ${p.subtitle}: ver galería`}
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-md transition-all hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 >
                   <div className="relative h-32 w-full flex-shrink-0 bg-slate-100 sm:h-40">
@@ -947,7 +948,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
             <button
               type="button"
               onClick={() => openQuote("final")}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-teal-500 px-8 py-4 text-base font-bold text-white shadow-md transition-colors hover:bg-teal-400 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-teal-400 px-8 py-4 text-base font-bold text-slate-950 shadow-md transition-colors hover:bg-teal-300 sm:w-auto"
             >
               Solicitar una cotización
             </button>
@@ -1058,6 +1059,21 @@ export default function HomeClient({ products }: { products: Product[] }) {
               <li>{CONTACT.horario}</li>
               <li>{CONTACT.ubicacion}</li>
               <li>Instalamos en {CONTACT.cobertura}</li>
+              <li>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackEvent("maps_click", { origen: "footer" })}
+                  className="inline-flex items-center gap-1.5 font-semibold text-cyan-400 hover:underline"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-6.5-7-11.5A7 7 0 0119 9.5C19 14.5 12 21 12 21z" />
+                    <circle cx="12" cy="9.5" r="2.5" />
+                  </svg>
+                  Ver en Google Maps y dejar reseña
+                </a>
+              </li>
             </ul>
           </div>
         </div>

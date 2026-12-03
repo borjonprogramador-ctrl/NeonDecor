@@ -30,7 +30,7 @@ const REQUIREMENTS = [
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: React.ReactNode }) {
   return (
     <>
-      <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-cyan-500">{eyebrow}</p>
+      <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">{eyebrow}</p>
       <h2 className="mt-2 text-center text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
         {title}
       </h2>
@@ -41,12 +41,12 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: React.Reac
 export function ClientsStrip() {
   return (
     <div className="mt-14 sm:mt-20">
-      <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+      <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
         Negocios que ya brillan con nosotros
       </p>
       <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
         {CLIENTS.map((name) => (
-          <li key={name} className="text-lg font-extrabold uppercase tracking-wide text-slate-400 sm:text-xl">
+          <li key={name} className="text-lg font-extrabold uppercase tracking-wide text-slate-500 sm:text-xl">
             {name}
           </li>
         ))}
@@ -82,7 +82,7 @@ export function HowItWorks() {
         eyebrow="Cómo funciona"
         title={
           <>
-            De la idea a tu fachada en <span className="text-cyan-500">5 pasos</span>
+            De la idea a tu fachada en <span className="text-cyan-600">5 pasos</span>
           </>
         }
       />
