@@ -785,14 +785,14 @@ export default function HomeClient({ products }: { products: Product[] }) {
             {/* Foto del hero: una sola imagen. En móvil/tablet va debajo del
                 texto como tarjeta; en escritorio (lg+) se posiciona a sangre
                 a la derecha. */}
-            <div className="relative mt-8 h-56 overflow-hidden rounded-2xl border border-slate-800 sm:h-72 lg:pointer-events-none lg:absolute lg:-inset-y-8 lg:right-0 lg:mt-0 lg:h-auto lg:w-[54%] lg:rounded-none lg:border-0">
+            <div className="relative mt-8 h-56 overflow-hidden rounded-2xl border border-slate-800 sm:h-72 lg:pointer-events-none lg:absolute lg:-inset-y-8 lg:right-0 lg:mt-0 lg:h-auto lg:w-[44%] xl:w-[54%] lg:rounded-none lg:border-0">
               <Image
                 src={HERO_IMAGE}
                 alt="Letrero luminoso RUTA 400 instalado por Neon Decor"
                 fill
                 preload
                 sizes="(min-width: 1024px) 54vw, 100vw"
-                className="object-cover object-center"
+                className="object-cover object-center lg:object-contain xl:object-cover"
               />
               {/* Degradado suave hacia el texto, solo en el borde izquierdo
                   para no tapar el letrero. */}
