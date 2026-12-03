@@ -851,14 +851,13 @@ export default function HomeClient({ products }: { products: Product[] }) {
                   key={p.id}
                   type="button"
                   onClick={() => openGallery(p)}
-                  aria-label={`${p.title} ${p.subtitle}: ver galería`}
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-md transition-all hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 >
                   <div className="relative h-32 w-full flex-shrink-0 bg-slate-100 sm:h-40">
                     {coverImage ? (
                       <Image
                         src={coverImage.src}
-                        alt={`${p.title} ${p.subtitle}`}
+                        alt=""
                         fill
                         sizes="(max-width: 640px) 50vw, 25vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -883,7 +882,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
 
                     {/* Badge con el número real de elementos detectados */}
                     {p.media.length > 0 && (
-                      <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
+                      <span aria-hidden="true" className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
                         <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3">
                           <path d="M4 5a2 2 0 012-2h1.17a2 2 0 001.42-.59l.82-.82A2 2 0 0110.83 1h2.34a2 2 0 011.42.59l.82.82A2 2 0 0016.83 3H18a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm8 3a4 4 0 100 8 4 4 0 000-8z" />
                         </svg>
@@ -894,6 +893,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
                   <div className="flex flex-1 flex-col justify-center bg-slate-950 px-3 py-3 sm:px-4">
                     <p className="text-sm font-bold text-white sm:text-base">{p.title}</p>
                     <p className="text-xs text-slate-400 sm:text-sm">{p.subtitle}</p>
+                    <span className="sr-only">Ver galería de fotos y videos</span>
                   </div>
                 </button>
               );
@@ -978,7 +978,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
               </div>
               <div className="leading-tight">
                 <p className="text-sm font-bold tracking-wide text-cyan-400">NEON DECOR</p>
-                <p className="text-[10px] font-medium tracking-widest text-slate-500">
+                <p className="text-[10px] font-medium tracking-widest text-slate-400">
                   ANUNCIOS LUMINOSOS
                 </p>
               </div>
@@ -1020,7 +1020,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
 
           {/* Contacto */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Contacto</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Contacto</p>
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
               <li>
                 <a
@@ -1052,7 +1052,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
 
           {/* Horario y ubicación */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
               Horario y ubicación
             </p>
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
@@ -1078,7 +1078,7 @@ export default function HomeClient({ products }: { products: Product[] }) {
           </div>
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center gap-2 border-t border-slate-800 px-5 pt-6 text-xs text-slate-500 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center gap-2 border-t border-slate-800 px-5 pt-6 text-xs text-slate-400 sm:flex-row sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} Neon Decor. Todos los derechos reservados.</p>
           <Link href="/aviso-de-privacidad" className="hover:text-cyan-400">
             Aviso de privacidad
