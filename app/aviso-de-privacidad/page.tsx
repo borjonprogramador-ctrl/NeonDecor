@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BUSINESS_NAME, CONTACT } from "../lib/site";
+import { BUSINESS_NAME, CONTACT, GA4_ID } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad | Neon Decor",
@@ -57,6 +57,22 @@ export default function AvisoDePrivacidad() {
               Usamos Vercel Web Analytics para contar visitas de forma anónima. No usa cookies ni nos
               permite identificarte.
             </p>
+            {GA4_ID && (
+              <p className="mt-2">
+                También usamos Google Analytics para saber cómo se usa la página (qué secciones se
+                visitan y desde dónde llegan las visitas). Guarda cookies en tu navegador y no nos
+                dice quién eres. Puedes bloquearlo con el{" "}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-cyan-600 hover:underline"
+                >
+                  complemento de inhabilitación de Google Analytics
+                </a>{" "}
+                o borrando las cookies de tu navegador.
+              </p>
+            )}
             <p className="mt-2">
               También anunciamos el negocio en Google. Para saber si un anuncio funcionó, el sitio usa
               la etiqueta de Google Ads, que guarda cookies en tu navegador y registra si, después de

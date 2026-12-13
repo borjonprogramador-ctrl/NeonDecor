@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import GoogleAds from "./components/GoogleAds";
-import { BUSINESS_NAME, CONTACT, GOOGLE_MAPS_URL, SITE_URL, SOCIAL_LINKS } from "./lib/site";
+import GoogleTag from "./components/GoogleTag";
+import {
+  BUSINESS_NAME,
+  CONTACT,
+  GOOGLE_MAPS_URL,
+  GOOGLE_SITE_VERIFICATION,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +49,8 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["/og.jpg"],
   },
+  // Etiqueta de verificación de Google Search Console (solo si está configurada).
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 // Datos del negocio para Google (JSON-LD LocalBusiness).
@@ -89,7 +98,7 @@ export default function RootLayout({
         />
         {children}
         <Analytics />
-        <GoogleAds />
+        <GoogleTag />
       </body>
     </html>
   );

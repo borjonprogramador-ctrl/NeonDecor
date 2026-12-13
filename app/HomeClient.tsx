@@ -7,7 +7,7 @@ import Link from "next/link";
 import { track } from "@vercel/analytics";
 import type { Product } from "./lib/products";
 import { CONTACT, GOOGLE_MAPS_URL, SOCIAL_LINKS, waLink, waProductMessage } from "./lib/site";
-import { reportContactConversion } from "./lib/ads";
+import { reportAnalyticsEvent, reportContactConversion } from "./lib/ads";
 import { ClientsStrip, HowItWorks, QuoteRequirements, Testimonials } from "./components/Sections";
 
 // -------------------------------------------------------------------------
@@ -19,13 +19,15 @@ const HERO_IMAGE = "/presentacion.jpg";
 
 // Datos de contacto y redes: ver app/lib/site.ts
 
-// Registra un evento en Vercel Analytics (clics a WhatsApp, llamadas, etc.)
+// Registra un evento en Vercel Analytics y en Google Analytics 4
+// (clics a WhatsApp, llamadas, etc.).
 function trackEvent(name: string, props?: Record<string, string>) {
   try {
     track(name, props);
   } catch {
     // Analytics nunca debe romper la página.
   }
+  reportAnalyticsEvent(name, props);
   // Un clic a WhatsApp o a llamar cuenta como "contacto" en Google Ads.
   if (name === "whatsapp_click" || name === "call_click") reportContactConversion();
 }
