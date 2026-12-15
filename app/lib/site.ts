@@ -31,11 +31,13 @@ export const SOCIAL_LINKS = {
 // Ficha del negocio en Google Maps (Google Business Profile).
 export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=376594156352397292";
 
-// Google Ads (medición de conversiones). Se configuran en Vercel →
-// Settings → Environment Variables. Si no existen, no se carga nada.
+// Google Ads (medición de conversiones). No son secretos (van en el HTML).
+// Se pueden sobreescribir en Vercel → Settings → Environment Variables:
 //   NEXT_PUBLIC_GOOGLE_ADS_ID      = "AW-123456789"  (ID de conversión)
 //   NEXT_PUBLIC_GOOGLE_ADS_LABEL   = "AbCdEfGh..."   (etiqueta de la conversión "Contacto")
-const rawAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "").trim();
+// Sin etiqueta se carga la etiqueta de Ads, pero no se reportan conversiones.
+const DEFAULT_GOOGLE_ADS_ID = "AW-18610064799";
+const rawAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_GOOGLE_ADS_ID).trim();
 const rawAdsLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL ?? "").trim();
 // Solo se aceptan valores con el formato de Google; cualquier otra cosa se ignora.
 export const GOOGLE_ADS_ID = /^AW-\d+$/.test(rawAdsId) ? rawAdsId : "";
