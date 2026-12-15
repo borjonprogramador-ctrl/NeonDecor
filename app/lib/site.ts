@@ -35,10 +35,11 @@ export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=376594156352397292"
 // Se pueden sobreescribir en Vercel → Settings → Environment Variables:
 //   NEXT_PUBLIC_GOOGLE_ADS_ID      = "AW-123456789"  (ID de conversión)
 //   NEXT_PUBLIC_GOOGLE_ADS_LABEL   = "AbCdEfGh..."   (etiqueta de la conversión "Contacto")
-// Sin etiqueta se carga la etiqueta de Ads, pero no se reportan conversiones.
 const DEFAULT_GOOGLE_ADS_ID = "AW-18610064799";
 const rawAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_GOOGLE_ADS_ID).trim();
-const rawAdsLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL ?? "").trim();
+// Etiqueta de la conversión "Solicitar cotización (1)" (clic a WhatsApp o llamada).
+const DEFAULT_GOOGLE_ADS_LABEL = "vyZmCKvJqs0dEJ-b_KlF";
+const rawAdsLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL || DEFAULT_GOOGLE_ADS_LABEL).trim();
 // Solo se aceptan valores con el formato de Google; cualquier otra cosa se ignora.
 export const GOOGLE_ADS_ID = /^AW-\d+$/.test(rawAdsId) ? rawAdsId : "";
 export const GOOGLE_ADS_LABEL = /^[\w-]+$/.test(rawAdsLabel) ? rawAdsLabel : "";
