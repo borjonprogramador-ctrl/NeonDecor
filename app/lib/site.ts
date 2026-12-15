@@ -41,16 +41,20 @@ const rawAdsLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL ?? "").trim();
 export const GOOGLE_ADS_ID = /^AW-\d+$/.test(rawAdsId) ? rawAdsId : "";
 export const GOOGLE_ADS_LABEL = /^[\w-]+$/.test(rawAdsLabel) ? rawAdsLabel : "";
 
-// Google Analytics 4. Se configura en Vercel → Settings → Environment Variables.
-// Si no existe, no se carga nada.
-//   NEXT_PUBLIC_GA4_ID = "G-ABC123XYZ"  (ID de medición del flujo de datos web)
-const rawGa4Id = (process.env.NEXT_PUBLIC_GA4_ID ?? "").trim();
+// Google Analytics 4: ID de medición del flujo web "MI SITIO WEB NEON DECOR".
+// No es secreto (se ve en el código de la página). Se puede sobreescribir con
+// NEXT_PUBLIC_GA4_ID en Vercel; si esa variable no existe, se usa este.
+const DEFAULT_GA4_ID = "G-PGM1BGLMZH";
+const rawGa4Id = (process.env.NEXT_PUBLIC_GA4_ID || DEFAULT_GA4_ID).trim();
 export const GA4_ID = /^G-[A-Z0-9]+$/.test(rawGa4Id) ? rawGa4Id : "";
 
-// Google Search Console (verificación con etiqueta HTML). Solo hace falta si
-// el dominio NO se verificó por DNS. Se pone SOLO el valor de content="...".
-//   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION = "abc123..."
-const rawSiteVerification = (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim();
+// Google Search Console: valor de content="..." de la etiqueta HTML de
+// verificación (propiedad https://www.neonbajaensenada.com). No es secreto.
+// Se puede sobreescribir con NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION en Vercel.
+const DEFAULT_SITE_VERIFICATION = "V6QGG94T1s5tS8rkXuFIoTcty59_L8xWYdhZWd49V1E";
+const rawSiteVerification = (
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || DEFAULT_SITE_VERIFICATION
+).trim();
 export const GOOGLE_SITE_VERIFICATION = /^[\w-]+$/.test(rawSiteVerification) ? rawSiteVerification : "";
 
 // Link de WhatsApp con mensaje precargado.
